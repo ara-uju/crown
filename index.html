@@ -5,25 +5,46 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DEUKAE - OOTD</title>
+    <title>Dreamcatcher (드림캐쳐) OOTD – Interactive Fan Experience</title>
+    <meta name="description" content="An interactive fan-made scroll experience inspired by OOTD, the song by K-pop group Dreamcatcher (드림캐쳐). Do you believe in the power of the crown?">
+    <link rel="canonical" href="https://jointhecrown.dev/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Join the Crown">
+    <meta property="og:url" content="https://jointhecrown.dev/">
+    <meta property="og:title" content="Dreamcatcher (드림캐쳐) OOTD – Interactive Fan Experience">
+    <meta property="og:description" content="An interactive fan-made scroll experience inspired by OOTD, the song by K-pop group Dreamcatcher (드림캐쳐). Do you believe in the power of the crown?">
+    <meta property="og:image" content="https://jointhecrown.dev/media/og_image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Silver crown above the words OOTD and Dreamcatcher">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Failsafe: reveal the page even if a script or CDN never loads -->
+    <script>
+        setTimeout(function () {
+            var preloader = document.querySelector(".preloader");
+            if (preloader && !window.preloaderLeaving) {
+                preloader.remove();
+                document.documentElement.classList.remove("no-overflow");
+            }
+        }, 8000);
+    </script>
     <link rel="icon" type="image/x-icon" href="./media/favicon.ico">
     <link rel="stylesheet" type="text/css" href="./css/styles.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!--<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">-->
-
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Rubik+Glitch+Pop&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@1,900&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Dancing+Script&family=Oswald:wght@200&family=Pixelify+Sans&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Paytone+One&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Passion+One&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Display:ital@0;1&family=Noto+Sans+KR&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Display:ital,wdth,wght@0,75,500;1,75,500&display=swap');
-        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
-    </style>
+    <!-- media="print" keeps a slow or blocked font host from holding up the page -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Climate+Crisis&amp;family=DM+Serif+Display:ital@0;1&amp;family=Dancing+Script&amp;family=Noto+Sans+Display:ital@0;1&amp;family=Noto+Sans+KR&amp;family=Oswald:wght@200&amp;family=Passion+One&amp;family=Pixelify+Sans&amp;display=swap" media="print" onload="this.media='all'" onerror="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Climate+Crisis&amp;family=DM+Serif+Display:ital@0;1&amp;family=Dancing+Script&amp;family=Noto+Sans+Display:ital@0;1&amp;family=Noto+Sans+KR&amp;family=Oswald:wght@200&amp;family=Passion+One&amp;family=Pixelify+Sans&amp;display=swap">
+        <style>
+            .preloader { display: none; }
+            html.no-overflow, .no-overflow div { overflow: visible !important; }
+            html.no-overflow { overflow-x: hidden !important; }
+        </style>
+    </noscript>
 </head>
 
 <!-- HEY!-->
@@ -31,6 +52,8 @@
 <!-- https://youtu.be/IRsPheErBj8?si=K1fp-EbBYYb8YuAV -->
 
 <body>
+    <h1 class="visually-hidden">Dreamcatcher (<span lang="ko">드림캐쳐</span>) OOTD – an interactive fan experience</h1>
+
     <div class="preloader">
         <img src="./media/crown_loader.png" alt="black and white 3d model of ootd Dreamcatcher crown">
     </div>
@@ -97,7 +120,27 @@
     <div class="panel-container">
         <section class="intro-section ootd-section">
             <div class="container">
-                <h2 class="ootd rubik-glitch">OOTD</h2>
+                 <div class="ootd">
+                    <img src="./media/ootd_roll/ootd1.svg" alt="OOTD">
+                 </div>
+                 <div class="ootd">
+                    <img src="./media/ootd_roll/ootd2.svg" alt="">
+                 </div>
+                 <div class="ootd">
+                    <img src="./media/ootd_roll/ootd3.svg" alt="">
+                 </div>
+                 <div class="ootd">
+                    <img src="./media/ootd_roll/ootd4.svg" alt="">
+                 </div>
+                 <div class="ootd">
+                    <img src="./media/ootd_roll/ootd5.svg" alt="">
+                 </div>
+                 <div class="ootd">
+                    <img src="./media/ootd_roll/ootd6.svg" alt="">
+                 </div>
+                 <div class="ootd">
+                    <img src="./media/ootd_roll/ootd7.svg" alt="">
+                 </div>
             </div>
         </section>
         <section class="intro-section this-my-section panel passion-one-regular">
@@ -489,10 +532,10 @@
     <div class="border-menu top-row">
         <div class="info-about noto-sans-condensed">
             <div class="svg-container">
-                <img src="./media/svg/square.svg">
+                <img src="./media/svg/square.svg" alt="">
             </div>
             <p><span class="noto-sans-regular">made by</span> Anonymous INSOMNIA</p>
-            <a class="mail-link" href="mailto:">
+            <a class="mail-link" href="mailto:me@jointhecrown.dev">
                 <svg width="60px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fill-rule="evenodd" clip-rule="evenodd"
                         d="M3.75 5.25L3 6V18L3.75 18.75H20.25L21 18V6L20.25 5.25H3.75ZM4.5 7.6955V17.25H19.5V7.69525L11.9999 14.5136L4.5 7.6955ZM18.3099 6.75H5.68986L11.9999 12.4864L18.3099 6.75Z"
@@ -501,20 +544,20 @@
                 mail
             </a>
             <br>
-            <p class="noto-sans-kr">
+            <p class="noto-sans-kr" lang="ko">
                 앞으로도 드캐를 최대한 응원하겠습니다!
             </p>
             <div class="svg-container">
-                <img src="./media/svg/square.svg" width="200">
+                <img src="./media/svg/square.svg" alt="" width="200">
             </div>
         </div>
 
         <div class="svg-container">
-            <img src="./media/svg/square-white.svg" width="40">
+            <img src="./media/svg/square-white.svg" alt="" width="40">
         </div>
 
         <div class="svg-container">
-            <img src="./media/svg/cross-yellow.svg">
+            <img src="./media/svg/cross-yellow.svg" alt="">
         </div>
 
         <div class="about text-container noto-sans-condensed">
@@ -524,19 +567,19 @@
 
     <div class="border-menu bottom-row">
         <div class="svg-container">
-            <img src="./media/svg/cross-green.svg">
+            <img src="./media/svg/cross-green.svg" alt="">
         </div>
         <div class="svg-container">
-            <img src="./media/svg/cross-white.svg">
+            <img src="./media/svg/cross-white.svg" alt="">
         </div>
         <div class="svg-container">
-            <img src="./media/svg/square-pink.svg" width="40">
+            <img src="./media/svg/square-pink.svg" alt="" width="40">
         </div>
 
         <div class="menu-footer">
             <p class="slide noto-sans-regular">This is a fan project based on the musical release <a target="_blank"
                     href="https://www.youtube.com/watch?v=OKcRvqJlQog">OOTD</a> by <span
-                    class="slide noto-sans-kr">Dreamcatcher 드림캐쳐 (DCC)</span> - No copyright infringement intended, this
+                    class="slide noto-sans-kr">Dreamcatcher <span lang="ko">드림캐쳐</span> (DCC)</span> - No copyright infringement intended, this
                 is all for fun - Enjoy the ride!</p>
         </div>
     </div>
@@ -547,9 +590,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
         integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/FontLoader@0.0.2/FontLoader.min.js "></script>
-    <script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
 
     <script type="text/javascript" src="./js/menu.js"></script>
     <script type="text/javascript" src="./js/font-loader.js"></script>

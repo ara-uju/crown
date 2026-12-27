@@ -205,6 +205,16 @@ section:nth-child(4) {
 	/*background-color: rebeccapurple;*/
 }
 
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 .preloader {
 	content: '';
 	position: fixed;
@@ -672,6 +682,23 @@ button {
 #desktop.ootd {
 	color: #e8e8e8;
 	background-color: var(--background-color);
+}
+
+.ootd {
+	position: absolute;
+	width: 100%;
+	align-items: center;
+	justify-content: center;
+	opacity: .9;
+	display: none;
+}
+
+.ootd.show {
+	display: flex;
+}
+
+.ootd img {
+	width: 40vw;
 }
 
 #desktop.hide {

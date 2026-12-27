@@ -2,10 +2,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  window.addEventListener("resize", () => {
-    ScrollTrigger.refresh();
-  });
-
   ScrollTrigger.refresh();
 
 
@@ -48,7 +44,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // DESKTOP
   const folder = document.querySelector(".folder-container");
-  let windowHeight = window.innerHeight;
 
   folder.addEventListener("click", () => {
     folder.classList.add("selected");
@@ -56,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     let selectTimeout = setTimeout(() => {
       window.scroll({
-        top: windowHeight,
+        top: window.innerHeight,
         behavior: "smooth",
       });
 
@@ -65,9 +60,9 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // INTRO TYPE
-  const ootd = document.querySelector(".ootd");
+  const ootd = document.querySelectorAll(".ootd");
   let ootdFontList = ["dm-serif", "pixelify-sans", "rubik-glitch", "jost-nine", "oswald", "dancing-script", "climate-crisis"];
-  let currentClass = null;
+  let currentIndex = 0;
 
   // OOTD
   ScrollTrigger.create({
@@ -85,14 +80,14 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     },
     onUpdate: (self) => {
-      let index = Math.floor(self.progress * (ootdFontList.length - 1));
+      let index = Math.floor(self.progress * (ootd.length - 1));
 
-      if (currentClass) {
-        ootd.classList.remove(currentClass);
+      if(index != currentIndex) {  
+        // clear previous visible index and update current index
+        ootd[currentIndex].classList.remove('show');
+        currentIndex = index;
       }
-      ootd.classList.add(ootdFontList[index]);
-
-      currentClass = ootdFontList[index];
+      ootd[index].classList.add('show');
     }
   });
 
@@ -485,7 +480,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const clapVideo = document.querySelector(".window-container.ready-action video");
 
   // ready - action
-  gsap.timeline({
+  const actionTimeline = gsap.timeline({
     scrollTrigger: {
       trigger: ".container-inner-action",
       start: "top center",
@@ -533,7 +528,10 @@ document.addEventListener('DOMContentLoaded', function () {
           ease: "power2.out",
           onStart: () => {
             loadAndPlayVideo(clapVideo);
-            clapBg.classList.add("show");
+            // a fast scroll can already be past this section when this runs
+            if (actionTimeline.scrollTrigger.isActive) {
+              clapBg.classList.add("show");
+            }
           }
         });
       }

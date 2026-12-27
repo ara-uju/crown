@@ -1,53 +1,52 @@
 document.addEventListener('DOMContentLoaded', function () {
-    gsap.registerPlugin(ScrollTrigger);
+    const loopDuration = 10;
 
-    let textWidthOffset = document.querySelectorAll(".window-layer .marquee .text")[0].offsetWidth + 10;
-    let loopDuration = 10;
+    // Build each marquee once, the first time its section is visible,
+    // then only pause/resume it as the section leaves/enters the screen.
+    function marqueeWhileVisible(sectionSelector, createAnimation) {
+        let animation = null;
 
-    ScrollTrigger.create({
-        trigger: ".vertical-scroller-section",
-        start: "top bottom",
-        onEnter: () => {
-            gsap.fromTo(".scroller-container .text", {
-                x: document.querySelectorAll(".scroller-container .text")[0].offsetWidth + 10
-            },
-                {
-                    duration: 60,
-                    ease: "none",
-                    x: -document.querySelectorAll(".scroller-container .text")[0].offsetWidth + 10,
-                    repeat: -1
-                });
-        }
+        new IntersectionObserver((entries) => {
+            const visible = entries[entries.length - 1].isIntersecting;
+
+            if (visible && !animation) {
+                animation = createAnimation();
+            } else if (animation) {
+                animation.paused(!visible);
+            }
+        }).observe(document.querySelector(sectionSelector));
+    }
+
+    marqueeWhileVisible(".vertical-scroller-section", () => {
+        const textWidth = document.querySelector(".scroller-container .text").offsetWidth;
+
+        return gsap.fromTo(".scroller-container .text", {
+            x: textWidth + 10
+        }, {
+            x: -textWidth + 10,
+            duration: 60,
+            ease: "none",
+            repeat: -1
+        });
     });
 
+    marqueeWhileVisible(".footer-section-upper", () => {
+        const textWidth = document.querySelector(".window-layer .marquee .text").offsetWidth + 10;
 
-    ScrollTrigger.create({
-        trigger: ".footer-section-upper",
-        start: "top bottom",
-        onEnter: () => {
-            gsap.timeline().fromTo(".horizontal .marquee .text", {
-                x: -textWidthOffset
-            },
-                {
-                    duration: loopDuration,
-                    ease: "none",
-                    x: "+=" + textWidthOffset,
-                    /*modifiers: {
-                        x: gsap.utils.unitize(x => parseFloat(x) % textWidthOffset) // reset x, reposition element seamlessly
-                    },*/
-                    repeat: -1
-                }).fromTo(".vertical .marquee .text", {
-                    x: -textWidthOffset
-                },
-                    {
-                        duration: loopDuration + 1,
-                        ease: "none",
-                        x: "+=" + textWidthOffset,
-                        /*modifiers: {
-                            x: gsap.utils.unitize(x => parseFloat(x) % textWidthOffset) // reset x, reposition element seamlessly
-                        },*/
-                        repeat: -1
-                    }, "<");
-        }
+        return gsap.timeline().fromTo(".horizontal .marquee .text", {
+            x: -textWidth
+        }, {
+            x: "+=" + textWidth,
+            duration: loopDuration,
+            ease: "none",
+            repeat: -1
+        }).fromTo(".vertical .marquee .text", {
+            x: -textWidth
+        }, {
+            x: "+=" + textWidth,
+            duration: loopDuration + 1,
+            ease: "none",
+            repeat: -1
+        }, "<");
     });
 });
